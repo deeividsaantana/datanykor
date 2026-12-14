@@ -1,0 +1,106 @@
+name: DataNykor CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "datanykor/**"
+      - ".github/workflows/datanykor-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "datanykor/**"
+      - ".github/workflows/datanykor-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: datanykor
+
+jobs:
+  quality-and-security:
+    name: Verify (Typecheck, Lint, Privacy, Unit, Audit, Build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: datanykor/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Privacy gate (zero network calls in data engine)
+        run: npm run check:privacy
+
+      - name: Unit and integration tests
+        run: npm run test
+
+      - name: Security audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Production build
+        run: npm run build
+
+      - name: Upload build artifact for E2E
+        uses: actions/upload-artifact@v4
+        with:
+          name: datanykor-dist
+          path: datanykor/dist/
+          retention-days: 1
+
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    needs: quality-and-security
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: datanykor/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: datanykor-dist
+          path: datanykor/dist/
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: datanykor/playwright-report/
+          retention-days: 7
