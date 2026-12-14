@@ -1,1 +1,90 @@
 @import "tailwindcss";
+
+:root {
+  --dn-bg: #0a0b0d;
+  --dn-surface: #111317;
+  --dn-surface-2: #16191f;
+  --dn-border: #22262e;
+  --dn-border-strong: #323844;
+  --dn-ink: #f4f5f7;
+  --dn-ink-secondary: #9ba3b0;
+  --dn-ink-muted: #68707e;
+  --dn-accent: #10b981;
+}
+
+@layer base {
+  html {
+    background-color: var(--dn-bg);
+    color: var(--dn-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.dn-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes dn-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dn-enter {
+  animation: dn-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dn-enter-delay-1 {
+  animation: dn-enter 460ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.dn-btn {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.dn-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.dn-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.99);
+}
+
+.dn-card-lift {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.dn-card-lift:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-enter,
+  .dn-enter-delay-1 {
+    animation: none;
+  }
+  .dn-btn:hover:not(:disabled),
+  .dn-btn:active:not(:disabled),
+  .dn-card-lift:hover {
+    transform: none;
+  }
+}

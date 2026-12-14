@@ -37,28 +37,28 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
   return (
     <section
       aria-label="Perfil das colunas"
-      className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5"
+      className="rounded-[6px] border border-[#22262E] bg-[#111317] p-5"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold text-white">
+          <h3 className="text-sm font-semibold tracking-[-0.01em] text-[#F4F5F7]">
             Perfil Detalhado por Coluna
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#68707E]">
             Clique em uma coluna para expandir estatísticas descritivas e valores mais frequentes.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#68707E]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar coluna ou tipo..."
               aria-label="Buscar coluna"
-              className="rounded-lg border border-slate-700 bg-slate-950 py-1.5 pr-3 pl-8 text-xs text-slate-100 placeholder:text-slate-500"
+              className="rounded-[4px] border border-[#2A303B] bg-[#0A0B0D] py-1.5 pr-3 pl-8 text-xs text-[#F4F5F7] placeholder:text-[#68707E] focus:border-emerald-500 focus:outline-none"
             />
           </div>
 
@@ -66,7 +66,7 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
             aria-label="Ordenar colunas"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100"
+            className="rounded-[4px] border border-[#2A303B] bg-[#0A0B0D] px-2.5 py-1.5 font-mono text-xs text-[#F4F5F7] focus:border-emerald-500 focus:outline-none"
           >
             <option value="index">Ordem original</option>
             <option value="completeness">Menor completude</option>
@@ -80,7 +80,7 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-800 text-slate-400">
+            <tr className="border-b border-[#22262E] font-mono text-[11px] tracking-[0.04em] text-[#68707E] uppercase">
               <th className="py-2.5 pr-3 font-medium">Coluna</th>
               <th className="px-3 py-2.5 font-medium">Tipo inferido</th>
               <th className="px-3 py-2.5 font-medium">Completude</th>
@@ -90,7 +90,7 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
               <th className="px-3 py-2.5 text-right font-medium">Inválidos</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/70">
+          <tbody className="divide-y divide-[#1C2028]">
             {filteredColumns.map((col) => {
               const isExpanded = expandedColumn === col.name;
               return (
@@ -99,54 +99,54 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
                     onClick={() =>
                       setExpandedColumn(isExpanded ? null : col.name)
                     }
-                    className="cursor-pointer transition hover:bg-slate-800/40"
+                    className="cursor-pointer transition-colors hover:bg-[#16191F]"
                   >
-                    <td className="py-3 pr-3 font-medium text-slate-100">
+                    <td className="py-3 pr-3 font-mono font-medium text-[#F4F5F7]">
                       <span className="inline-flex items-center gap-1.5">
                         {isExpanded ? (
-                          <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                          <ChevronDown className="h-3.5 w-3.5 text-emerald-400" />
                         ) : (
-                          <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
+                          <ChevronRight className="h-3.5 w-3.5 text-[#68707E]" />
                         )}
                         {col.name}
                       </span>
                     </td>
                     <td className="px-3 py-3">
-                      <span className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[11px] text-sky-300">
+                      <span className="rounded-[3px] border border-[#2A303B] bg-[#0A0B0D] px-2 py-0.5 font-mono text-[11px] text-sky-300">
                         {col.inferredType}
                       </span>
                     </td>
                     <td className="px-3 py-3">
-                      <div className="flex items-center gap-2">
-                        <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-800">
+                      <div className="flex items-center gap-2.5">
+                        <div className="h-1 w-20 overflow-hidden rounded-[1px] bg-[#22262E]">
                           <div
-                            className={`h-full rounded-full ${
+                            className={`h-full ${
                               col.completeness >= 90
                                 ? "bg-emerald-500"
                                 : col.completeness >= 60
                                   ? "bg-amber-500"
-                                  : "bg-rose-500"
+                                  : "bg-red-500"
                             }`}
                             style={{ width: `${col.completeness}%` }}
                           />
                         </div>
-                        <span className="tabular-nums text-slate-300">
+                        <span className="font-mono tabular-nums text-[#9BA3B0]">
                           {col.completeness}%
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 py-3 text-right tabular-nums text-slate-300">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#9BA3B0]">
                       {col.emptyCount}
                     </td>
-                    <td className="px-3 py-3 text-right tabular-nums text-slate-300">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#9BA3B0]">
                       {col.nullLiteralCount}
                     </td>
-                    <td className="px-3 py-3 text-right tabular-nums text-slate-300">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#9BA3B0]">
                       {col.uniqueCount}
                     </td>
                     <td
-                      className={`px-3 py-3 text-right tabular-nums font-medium ${
-                        col.invalidTypeCount > 0 ? "text-rose-400" : "text-slate-400"
+                      className={`px-3 py-3 text-right font-mono tabular-nums font-medium ${
+                        col.invalidTypeCount > 0 ? "text-red-400" : "text-[#68707E]"
                       }`}
                     >
                       {col.invalidTypeCount}
@@ -154,75 +154,75 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
                   </tr>
 
                   {isExpanded && (
-                    <tr className="bg-slate-950/60">
+                    <tr className="bg-[#0A0B0D]">
                       <td colSpan={7} className="p-4">
                         <div className="grid gap-4 md:grid-cols-2">
                           <div>
-                            <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                            <p className="font-mono text-[10px] font-semibold tracking-[0.08em] text-[#68707E] uppercase">
                               Estatísticas Numéricas
                             </p>
                             {col.statistics ? (
-                              <dl className="mt-2 grid grid-cols-5 gap-2 text-xs">
-                                <div className="rounded-lg border border-slate-800 bg-slate-900 p-2">
-                                  <dt className="text-slate-500">Mín</dt>
-                                  <dd className="mt-0.5 font-mono text-slate-100">
+                              <dl className="mt-2 grid grid-cols-5 gap-px overflow-hidden rounded-[4px] border border-[#22262E] bg-[#22262E] text-xs">
+                                <div className="bg-[#111317] p-2">
+                                  <dt className="text-[10px] text-[#68707E]">Mín</dt>
+                                  <dd className="mt-0.5 font-mono text-[#F4F5F7] tabular-nums">
                                     {col.statistics.min}
                                   </dd>
                                 </div>
-                                <div className="rounded-lg border border-slate-800 bg-slate-900 p-2">
-                                  <dt className="text-slate-500">Máx</dt>
-                                  <dd className="mt-0.5 font-mono text-slate-100">
+                                <div className="bg-[#111317] p-2">
+                                  <dt className="text-[10px] text-[#68707E]">Máx</dt>
+                                  <dd className="mt-0.5 font-mono text-[#F4F5F7] tabular-nums">
                                     {col.statistics.max}
                                   </dd>
                                 </div>
-                                <div className="rounded-lg border border-slate-800 bg-slate-900 p-2">
-                                  <dt className="text-slate-500">Média</dt>
-                                  <dd className="mt-0.5 font-mono text-slate-100">
+                                <div className="bg-[#111317] p-2">
+                                  <dt className="text-[10px] text-[#68707E]">Média</dt>
+                                  <dd className="mt-0.5 font-mono text-[#F4F5F7] tabular-nums">
                                     {col.statistics.mean}
                                   </dd>
                                 </div>
-                                <div className="rounded-lg border border-slate-800 bg-slate-900 p-2">
-                                  <dt className="text-slate-500">Mediana</dt>
-                                  <dd className="mt-0.5 font-mono text-slate-100">
+                                <div className="bg-[#111317] p-2">
+                                  <dt className="text-[10px] text-[#68707E]">Mediana</dt>
+                                  <dd className="mt-0.5 font-mono text-[#F4F5F7] tabular-nums">
                                     {col.statistics.median}
                                   </dd>
                                 </div>
-                                <div className="rounded-lg border border-slate-800 bg-slate-900 p-2">
-                                  <dt className="text-slate-500">Desv. Pad.</dt>
-                                  <dd className="mt-0.5 font-mono text-slate-100">
+                                <div className="bg-[#111317] p-2">
+                                  <dt className="text-[10px] text-[#68707E]">Desv. Pad.</dt>
+                                  <dd className="mt-0.5 font-mono text-[#F4F5F7] tabular-nums">
                                     {col.statistics.stdDev}
                                   </dd>
                                 </div>
                               </dl>
                             ) : (
-                              <p className="mt-2 text-xs text-slate-500">
+                              <p className="mt-2 text-xs text-[#68707E]">
                                 Não aplicável para colunas não numéricas.
                               </p>
                             )}
                           </div>
 
                           <div>
-                            <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                            <p className="font-mono text-[10px] font-semibold tracking-[0.08em] text-[#68707E] uppercase">
                               Valores Mais Frequentes (Top 5)
                             </p>
                             {col.topValues.length > 0 ? (
-                              <ul className="mt-2 space-y-1.5">
+                              <ul className="mt-2 divide-y divide-[#22262E] overflow-hidden rounded-[4px] border border-[#22262E] bg-[#111317]">
                                 {col.topValues.map((item) => (
                                   <li
                                     key={item.value}
-                                    className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs"
+                                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 text-xs"
                                   >
-                                    <span className="truncate font-mono text-slate-200">
+                                    <span className="truncate font-mono text-[#F4F5F7]">
                                       {item.value}
                                     </span>
-                                    <span className="shrink-0 text-slate-400 tabular-nums">
+                                    <span className="shrink-0 font-mono text-[#9BA3B0] tabular-nums">
                                       {item.count} ({item.percentage}%)
                                     </span>
                                   </li>
                                 ))}
                               </ul>
                             ) : (
-                              <p className="mt-2 text-xs text-slate-500">
+                              <p className="mt-2 text-xs text-[#68707E]">
                                 Nenhum valor preenchido nesta coluna.
                               </p>
                             )}

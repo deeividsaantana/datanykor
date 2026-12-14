@@ -24,32 +24,41 @@ export function QualityCharts({ result }: QualityChartsProps) {
     {
       label: "Erros",
       count: result.findings.filter((f) => f.severity === "error").length,
-      color: "#f43f5e",
+      color: "#EF4444",
     },
     {
       label: "Alertas",
       count: result.findings.filter((f) => f.severity === "warning").length,
-      color: "#f59e0b",
+      color: "#F59E0B",
     },
     {
       label: "Informativos",
       count: result.findings.filter((f) => f.severity === "info").length,
-      color: "#38bdf8",
+      color: "#38BDF8",
     },
   ];
+
+  const tooltipStyle = {
+    backgroundColor: "#0A0B0D",
+    borderColor: "#323844",
+    borderRadius: "4px",
+    color: "#F4F5F7",
+    fontSize: "12px",
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  };
 
   return (
     <section
       aria-label="Visualizações de qualidade"
       className="grid gap-4 lg:grid-cols-3"
     >
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 lg:col-span-2">
+      <div className="rounded-[6px] border border-[#22262E] bg-[#111317] p-5 lg:col-span-2">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-white">
+            <h3 className="text-sm font-semibold tracking-[-0.01em] text-[#F4F5F7]">
               Completude por Coluna (%)
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#68707E]">
               Percentual de valores preenchidos (exibindo até 15 colunas)
             </p>
           </div>
@@ -61,37 +70,33 @@ export function QualityCharts({ result }: QualityChartsProps) {
               data={completenessData}
               margin={{ top: 8, right: 12, left: -12, bottom: 24 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+              <CartesianGrid strokeDasharray="2 4" stroke="#1E222B" vertical={false} />
               <XAxis
                 dataKey="name"
-                tick={{ fill: "#94a3b8", fontSize: 11 }}
+                tick={{ fill: "#9BA3B0", fontSize: 11 }}
+                axisLine={{ stroke: "#22262E" }}
+                tickLine={false}
                 angle={-20}
                 textAnchor="end"
                 interval={0}
               />
               <YAxis
                 domain={[0, 100]}
-                tick={{ fill: "#94a3b8", fontSize: 11 }}
+                tick={{ fill: "#68707E", fontSize: 11 }}
+                axisLine={false}
+                tickLine={false}
               />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "#0f172a",
-                  borderColor: "#334155",
-                  borderRadius: "0.75rem",
-                  color: "#f8fafc",
-                  fontSize: "12px",
-                }}
-              />
-              <Bar dataKey="completeness" name="Completude (%)" radius={[6, 6, 0, 0]}>
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,0.03)" }} />
+              <Bar dataKey="completeness" name="Completude (%)" radius={[2, 2, 0, 0]}>
                 {completenessData.map((entry) => (
                   <Cell
                     key={entry.name}
                     fill={
                       entry.completeness >= 90
-                        ? "#10b981"
+                        ? "#10B981"
                         : entry.completeness >= 60
-                          ? "#f59e0b"
-                          : "#f43f5e"
+                          ? "#F59E0B"
+                          : "#EF4444"
                     }
                   />
                 ))}
@@ -101,12 +106,12 @@ export function QualityCharts({ result }: QualityChartsProps) {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <div className="rounded-[6px] border border-[#22262E] bg-[#111317] p-5">
         <div className="mb-4">
-          <h3 className="text-sm font-semibold text-white">
+          <h3 className="text-sm font-semibold tracking-[-0.01em] text-[#F4F5F7]">
             Achados por Severidade
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#68707E]">
             Distribuição de regras disparadas
           </p>
         </div>
@@ -117,22 +122,21 @@ export function QualityCharts({ result }: QualityChartsProps) {
               data={severityData}
               margin={{ top: 8, right: 12, left: -16, bottom: 8 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="label" tick={{ fill: "#94a3b8", fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="2 4" stroke="#1E222B" vertical={false} />
+              <XAxis
+                dataKey="label"
+                tick={{ fill: "#9BA3B0", fontSize: 11 }}
+                axisLine={{ stroke: "#22262E" }}
+                tickLine={false}
+              />
               <YAxis
                 allowDecimals={false}
-                tick={{ fill: "#94a3b8", fontSize: 11 }}
+                tick={{ fill: "#68707E", fontSize: 11 }}
+                axisLine={false}
+                tickLine={false}
               />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "#0f172a",
-                  borderColor: "#334155",
-                  borderRadius: "0.75rem",
-                  color: "#f8fafc",
-                  fontSize: "12px",
-                }}
-              />
-              <Bar dataKey="count" name="Quantidade" radius={[6, 6, 0, 0]}>
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,0.03)" }} />
+              <Bar dataKey="count" name="Quantidade" radius={[2, 2, 0, 0]}>
                 {severityData.map((entry) => (
                   <Cell key={entry.label} fill={entry.color} />
                 ))}
