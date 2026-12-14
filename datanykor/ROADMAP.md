@@ -32,4 +32,4 @@
 - [x] Exportação local de relatório (JSON, Markdown e CSV sanitizado contra Formula Injection).
 - [x] Fixtures sintéticas e suites de testes unitários, integração, UI, performance (10k linhas) e E2E Playwright (com prova de zero tráfego externo).
 - [x] Documentação e `CHANGELOG.md` atualizados.
-- [ ] Execução local de `npm run verify` + `npm run test:e2e`, aprovação humana e deploy v1.0.0.
+- [x] Execução de `npm run verify` + `npm run test:e2e`, otimização de bundle (`manualChunks`), CI ativo no GitHub Actions e release `v1.0.0`.

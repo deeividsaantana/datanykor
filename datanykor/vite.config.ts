@@ -13,4 +13,20 @@ export default defineConfig({
   worker: {
     format: "es",
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("recharts") || id.includes("d3-") || id.includes("victory-vendor")) {
+            return "vendor-charts";
+          }
+          if (id.includes("papaparse") || id.includes("zod")) {
+            return "vendor-data";
+          }
+          return undefined;
+        },
+      },
+    },
+  },
 });

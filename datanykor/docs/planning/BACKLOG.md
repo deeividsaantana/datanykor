@@ -55,4 +55,4 @@
 | S4-02 | P0 | QA Engineer | Testes E2E (Playwright) com prova de zero requisições externas | DONE |
 | S4-03 | P0 | QA Engineer | Teste de performance com CSV grande (10k linhas sintéticas) | DONE |
 | S4-04 | P0 | Documentation | Revisão final de README, `PROJECT_STATE.md`, `ROADMAP.md` e `CHANGELOG.md` | DONE |
-| S4-05 | P0 | Humano / DevOps | Rodar `npm install && npm run verify && npm run test:e2e`, commit inicial e deploy | READY |
+| S4-05 | P0 | Humano / DevOps | Rodar `npm install && npm run verify && npm run test:e2e`, CI, otimização de bundle e release `v1.0.0` | DONE |

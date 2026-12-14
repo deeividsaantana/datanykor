@@ -1,6 +1,6 @@
 {
   "name": "datanykor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Local-first CSV data quality analyzer with zero server upload.",
   "type": "module",
