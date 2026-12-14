@@ -1,0 +1,7 @@
+id;cidade;email;valor;coluna_vazia
+1;Sao Paulo;a@exemplo.com;100,50;
+2;sao paulo;b@exemplo.com;200,00;
+2;sao paulo;b@exemplo.com;200,00;
+3; Curitiba ;invalido;N/A;
+4;Rio;c@exemplo.com;300,25;
+5;Recife;;400,75;

@@ -1,0 +1,4 @@
+=CMD,nome,nota
+=1+1,<script>alert(1)</script>,10
++2+2,Normal,20,extra_col
+-3+3,Curto

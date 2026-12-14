@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Política de Segurança
+    url: https://github.com/OWNER/DataNykor/blob/main/SECURITY.md
+    about: Nunca abra Issues públicas para vulnerabilidades de segurança. Consulte SECURITY.md.

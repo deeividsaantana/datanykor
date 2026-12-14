@@ -1,0 +1,39 @@
+name: Bug Report
+description: Reportar um erro, falso positivo/negativo ou regressão no DataNykor
+title: "fix: "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Descrição do bug
+      description: O que aconteceu de forma inesperada?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Passos para reproduzir
+      description: Inclua um exemplo mínimo sintético de CSV (nunca cole dados reais ou pessoais).
+      placeholder: |
+        1. Carregar CSV sintético:
+           ```csv
+           col_a,col_b
+           1,2
+           ```
+        2. Observar resultado...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: checkboxes
+    id: no-pii
+    attributes:
+      label: Privacidade
+      options:
+        - label: Confirmo que não incluí dados pessoais, segredos ou arquivos confidenciais neste relato.
+          required: true

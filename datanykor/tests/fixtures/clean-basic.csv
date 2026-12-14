@@ -1,0 +1,5 @@
+id,nome,email,valor,ativo,data
+1,Ana,ana@exemplo.com,100.50,true,2026-01-01
+2,Bruno,bruno@exemplo.com,200.00,false,2026-01-02
+3,Carla,carla@exemplo.com,300.25,true,2026-01-03
+4,Daniel,daniel@exemplo.com,400.75,true,2026-01-04

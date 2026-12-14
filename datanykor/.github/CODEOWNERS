@@ -1,0 +1,22 @@
+# DataNykor CODEOWNERS
+# Substitua @deivids pelo seu handle oficial do GitHub ao conectar o repositório remoto.
+# O responsável humano mantém a aprovação final de merge na branch main.
+
+*                                   @deivids
+
+# Segurança e privacidade (revisão obrigatória)
+/SECURITY.md                        @deivids
+/docs/security/                     @deivids
+/scripts/check-no-network.mjs       @deivids
+/vercel.json                        @deivids
+/src/exports/                       @deivids
+
+# Arquitetura e contratos compartilhados
+/docs/architecture/                 @deivids
+/docs/decisions/                    @deivids
+/src/types/                         @deivids
+
+# Governança multiagente e CI/CD
+/.agents/                           @deivids
+/.github/                           @deivids
+/AGENTS.md                          @deivids
