@@ -2,7 +2,7 @@
 
 Verifica se um arquivo CSV tem colunas vazias, linhas repetidas ou valores fora do padrão. Tudo roda no navegador: o arquivo não é enviado para nenhum servidor.
 
-**Testar:** https://python-puce-mu.vercel.app (tem um arquivo de exemplo na página)
+**Testar:** https://datanykor.vercel.app (tem um arquivo de exemplo na página)
 
 ![Resultado da análise do arquivo de exemplo](docs/tela.png)
 
