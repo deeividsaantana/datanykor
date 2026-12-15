@@ -37,8 +37,8 @@ export function CsvDropzone({
           setIsDragging(false);
           handleFiles(e.dataTransfer.files);
         }}
-        className={`rounded border-2 border-dashed px-5 py-8 sm:px-8 ${
-          isDragging ? "border-brand bg-[#eef5f1]" : "bg-wash border-[#aeb4bb]"
+        className={`text-ink rounded-md border-2 border-dashed px-5 py-7 transition-colors sm:px-7 ${
+          isDragging ? "border-[#f2b84b] bg-[#eef5f1]" : "border-[#9db5a7] bg-white"
         }`}
       >
         <input
@@ -57,7 +57,7 @@ export function CsvDropzone({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={isAnalyzing}
-            className="bg-brand hover:bg-brand-dark rounded px-5 py-2.5 font-semibold text-white disabled:opacity-60"
+            className="btn-main disabled:opacity-60"
           >
             {isAnalyzing ? "Analisando…" : "Escolher arquivo CSV"}
           </button>
@@ -74,7 +74,7 @@ export function CsvDropzone({
       </div>
 
       {error && (
-        <p role="alert" className="text-bad mt-3 font-semibold">
+        <p role="alert" className="text-bad mt-3 rounded bg-white px-4 py-3 font-semibold">
           {error}
         </p>
       )}

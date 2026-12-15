@@ -1,5 +1,4 @@
 import { Fragment, useMemo, useState } from "react";
-import { ChevronDown, ChevronRight } from "lucide-react";
 import type { ColumnProfile, InferredColumnType } from "@/types/analysis";
 import { formatNumber } from "@/utils";
 
@@ -90,7 +89,7 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
   return (
     <section aria-labelledby="columns-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h3 id="columns-title" className="text-xl font-semibold">
+        <h3 id="columns-title" className="text-2xl font-semibold tracking-tight">
           Colunas
         </h3>
         <div className="flex flex-wrap gap-2">
@@ -133,10 +132,9 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
           <tbody>
             {filteredColumns.map((col) => {
               const isExpanded = expandedColumn === col.name;
-              const Chevron = isExpanded ? ChevronDown : ChevronRight;
               return (
                 <Fragment key={col.name}>
-                  <tr className="border-line border-b tabular-nums">
+                  <tr className="border-line hover:bg-wash border-b tabular-nums transition-colors">
                     <td className="py-2 pr-3">
                       <button
                         type="button"
@@ -144,7 +142,13 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
                         onClick={() => setExpandedColumn(isExpanded ? null : col.name)}
                         className="hover:text-brand inline-flex items-center gap-1 align-middle font-semibold"
                       >
-                        <Chevron aria-hidden="true" className="text-soft h-4 w-4" />
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 10 10"
+                          className={`text-soft mr-1 h-2.5 w-2.5 transition-transform duration-150 ${isExpanded ? "rotate-90" : ""}`}
+                        >
+                          <path d="M2 0l6 5-6 5z" fill="currentColor" />
+                        </svg>
                         {col.name}
                       </button>
                     </td>

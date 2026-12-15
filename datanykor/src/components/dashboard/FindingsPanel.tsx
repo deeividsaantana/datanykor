@@ -44,7 +44,7 @@ export function FindingsPanel({ findings }: FindingsPanelProps) {
   return (
     <section aria-labelledby="findings-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h3 id="findings-title" className="text-xl font-semibold">
+        <h3 id="findings-title" className="text-2xl font-semibold tracking-tight">
           {findings.length === 0
             ? "Nenhum problema encontrado"
             : pluralize(findings.length, "problema encontrado", "problemas encontrados")}

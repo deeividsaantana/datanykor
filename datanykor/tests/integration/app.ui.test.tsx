@@ -30,4 +30,18 @@ describe("App", () => {
       ).not.toBeInTheDocument();
     });
   });
+
+  it("explains when the file has no data rows instead of showing a score", async () => {
+    render(<App />);
+
+    const file = new File(["id,nome"], "vazio.csv", { type: "text/csv" });
+    // jsdom does not implement File.arrayBuffer
+    file.arrayBuffer = async () => new TextEncoder().encode("id,nome").buffer;
+    fireEvent.change(screen.getByLabelText("Selecionar arquivo CSV"), {
+      target: { files: [file] },
+    });
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/não tem linhas de dados/i);
+    expect(screen.queryByText(/nota de qualidade/i)).not.toBeInTheDocument();
+  });
 });
