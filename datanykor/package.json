@@ -17,6 +17,8 @@
     "verify": "npm run typecheck && npm run lint && npm run check:privacy && npm run test && npm run build"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "lucide-react": "^0.511.0",
     "papaparse": "^5.5.3",
     "react": "^19.1.0",

@@ -86,7 +86,7 @@ export function QualityCharts({ result }: QualityChartsProps) {
                 axisLine={false}
                 tickLine={false}
               />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,0.03)" }} />
+              <Tooltip contentStyle={tooltipStyle} itemStyle={{ color: "#F4F5F7" }} cursor={{ fill: "rgba(255,255,255,0.03)" }} />
               <Bar dataKey="completeness" name="Completude (%)" radius={[2, 2, 0, 0]}>
                 {completenessData.map((entry) => (
                   <Cell
@@ -135,7 +135,7 @@ export function QualityCharts({ result }: QualityChartsProps) {
                 axisLine={false}
                 tickLine={false}
               />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,0.03)" }} />
+              <Tooltip contentStyle={tooltipStyle} itemStyle={{ color: "#F4F5F7" }} cursor={{ fill: "rgba(255,255,255,0.03)" }} />
               <Bar dataKey="count" name="Quantidade" radius={[2, 2, 0, 0]}>
                 {severityData.map((entry) => (
                   <Cell key={entry.label} fill={entry.color} />

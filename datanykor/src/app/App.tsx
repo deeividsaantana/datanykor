@@ -151,9 +151,9 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0A0B0D] text-[#F4F5F7]">
+    <div className="flex min-h-[100dvh] flex-col bg-[#0A0B0D] text-[#F4F5F7]">
       <header className="sticky top-0 z-20 border-b border-[#22262E] bg-[#0A0B0D]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-3.5">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -180,7 +180,7 @@ export function App() {
       </header>
 
       <main className="dn-grid-bg flex-1">
-        <div className="mx-auto max-w-[1200px] space-y-6 px-6 py-8">
+        <div className="mx-auto max-w-[1200px] space-y-6 px-4 py-8 sm:px-6">
           {!result && (
             <section
               aria-label="Apresentação"
@@ -201,7 +201,7 @@ export function App() {
                   </p>
                 </div>
 
-                <dl className="grid shrink-0 grid-cols-3 divide-x divide-[#22262E] rounded-[4px] border border-[#22262E] bg-[#111317]">
+                <dl className="grid w-full shrink-0 grid-cols-3 lg:w-auto divide-x divide-[#22262E] rounded-[4px] border border-[#22262E] bg-[#111317]">
                   <div className="px-4 py-2.5">
                     <dt className="font-mono text-[10px] tracking-[0.06em] text-[#68707E] uppercase">
                       Rede
@@ -241,6 +241,21 @@ export function App() {
               onLoadSample={handleLoadSample}
             />
           </div>
+
+          {isAnalyzing && !result && (
+            <div
+              role="status"
+              aria-label="Analisando arquivo"
+              className="animate-pulse space-y-4"
+            >
+              <div className="h-28 rounded-[4px] border border-[#22262E] bg-[#111317]" />
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="h-20 rounded-[4px] border border-[#22262E] bg-[#111317]" />
+                ))}
+              </div>
+            </div>
+          )}
 
           {result && (
             <div className="dn-enter space-y-6">
