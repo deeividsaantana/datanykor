@@ -11,7 +11,8 @@
   --color-brand: #1c6b45;
   --color-brand-dark: #14512f;
   --color-bad: #b3261e;
-  --color-warn: #8a5a00;
+  --color-warn: #7a4f00;
+  --color-mark: #fdf1d6;
 }
 
 @layer base {

@@ -90,23 +90,25 @@ export function FindingsPanel({ findings }: FindingsPanelProps) {
           return (
             <li
               key={finding.id}
-              className="border-line grid gap-x-6 gap-y-1 border-b py-4 sm:grid-cols-[5rem_1fr]"
+              className="border-line grid gap-x-8 gap-y-1 border-b py-3.5 md:grid-cols-[4.5rem_minmax(0,1fr)_12rem]"
             >
               <span className={`font-semibold ${severity.className}`}>{severity.label}</span>
-              <div className="max-w-[70ch]">
+              <div>
                 <h4 className="font-semibold">
                   {RULE_TITLES[finding.ruleId] ?? finding.ruleId}
                 </h4>
-                <p>{finding.description}</p>
-                <p className="text-soft">{finding.recommendation}</p>
-                {finding.affectedRows.length > 0 && (
-                  <p className="text-soft mt-1 text-sm">
-                    {finding.affectedRows.length === 1 ? "Linha " : "Linhas "}
-                    {finding.affectedRows.slice(0, MAX_ROWS_SHOWN).join(", ")}
-                    {finding.affectedRows.length > MAX_ROWS_SHOWN ? " e outras" : ""}
-                  </p>
-                )}
+                <p>
+                  {finding.description}{" "}
+                  <span className="text-soft">{finding.recommendation}</span>
+                </p>
               </div>
+              {finding.affectedRows.length > 0 && (
+                <p className="text-soft text-sm md:text-right">
+                  {finding.affectedRows.length === 1 ? "Linha " : "Linhas "}
+                  {finding.affectedRows.slice(0, MAX_ROWS_SHOWN).join(", ")}
+                  {finding.affectedRows.length > MAX_ROWS_SHOWN ? " e outras" : ""}
+                </p>
+              )}
             </li>
           );
         })}

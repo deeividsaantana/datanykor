@@ -1,25 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SAMPLE_CSV, SAMPLE_FILE_NAME } from "@/app/sample";
 import { QualityCharts } from "@/components/charts/QualityCharts";
 import { FindingsPanel } from "@/components/dashboard/FindingsPanel";
 import { QualityScoreCard } from "@/components/dashboard/QualityScoreCard";
 import { ResultHeader } from "@/components/dashboard/ResultHeader";
 import { ColumnProfileTable } from "@/components/tables/ColumnProfileTable";
 import { CsvDropzone } from "@/components/upload/CsvDropzone";
+import { ReadOptions } from "@/components/upload/ReadOptions";
+import { SamplePreview } from "@/components/upload/SamplePreview";
 import { DEFAULT_MAX_FILE_SIZE_BYTES } from "@/core/parser";
 import type { CsvParseOptions, DatasetAnalysisResult } from "@/types/analysis";
 import { formatBytes } from "@/utils";
 import { runCsvAnalysisInWorker } from "@/workers/analyzeCsvWorker";
-
-const SAMPLE_CSV = [
-  "id,nome,email,cidade,valor,data_cadastro,observacoes",
-  "1,Ana Silva,ana@exemplo.com,Sao Paulo,1250.50,2026-01-10,",
-  "2,Bruno Costa,bruno@exemplo.com,sao paulo,890.00,2026-01-11,",
-  "3,Carla Dias,email-invalido,Rio de Janeiro,N/A,2026-01-12,",
-  "4,Daniel Souza,daniel@exemplo.com, Curitiba ,2100.75,2026-01-13,",
-  "2,Bruno Costa,bruno@exemplo.com,sao paulo,890.00,2026-01-11,",
-  "5,Elena Rocha,elena@exemplo.com,Belo Horizonte,450.25,data-errada,",
-  "6,Fabio Lima,,Porto Alegre,1500.00,2026-01-15,",
-].join("\n");
 
 interface LoadedSource {
   fileName: string;
@@ -126,7 +118,7 @@ export function App() {
   const handleLoadSample = async () => {
     const encoded = new TextEncoder().encode(SAMPLE_CSV);
     const source: LoadedSource = {
-      fileName: "exemplo.csv",
+      fileName: SAMPLE_FILE_NAME,
       fileSizeBytes: encoded.byteLength,
       bytes: encoded,
     };
@@ -149,48 +141,63 @@ export function App() {
     setIsAnalyzing(false);
   };
 
+  const readOptions = <ReadOptions options={options} onOptionsChange={handleOptionsChange} />;
+
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6">
-      <header className="border-line flex flex-wrap items-baseline justify-between gap-2 border-b py-4">
-        <h1 className="text-xl font-semibold">DataNykor</h1>
-        <a href="https://github.com/deeividsaantana/datanykor" rel="noreferrer" className="link">
-          Código no GitHub
-        </a>
+    <div className="flex min-h-dvh flex-col">
+      <header className="border-line border-b">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <img src="/favicon.svg" alt="" width={28} height={28} />
+            <h1 className="text-lg font-semibold">DataNykor</h1>
+          </div>
+          <a href="https://github.com/deeividsaantana/datanykor" rel="noreferrer" className="link">
+            Código no GitHub
+          </a>
+        </div>
       </header>
 
-      <main className="py-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
         {result ? (
           <div className="space-y-12">
-            <ResultHeader result={result} onReset={handleReset} />
+            <div className="space-y-4">
+              <ResultHeader result={result} onReset={handleReset} />
+              {readOptions}
+            </div>
             <QualityScoreCard score={result.score} />
             <FindingsPanel findings={result.findings} />
             <ColumnProfileTable columns={result.columns} />
             <QualityCharts result={result} />
           </div>
         ) : (
-          <div className="max-w-[65ch]">
-            <h2 className="text-3xl font-semibold text-balance">Seu CSV está em ordem?</h2>
-            <p className="mt-3 text-lg">
-              Escolha um arquivo para ver colunas vazias, linhas repetidas e valores fora do
-              padrão. A análise roda no seu navegador e o arquivo não é enviado para nenhum
-              servidor.
-            </p>
+          <div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:pt-8">
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-4xl font-semibold text-balance">
+                  Encontre os erros do seu CSV antes de usar os dados
+                </h2>
+                <p className="mt-4 max-w-[55ch] text-lg">
+                  Veja colunas vazias, linhas repetidas e valores fora do padrão. A análise roda
+                  no seu navegador e o arquivo não é enviado para nenhum servidor.
+                </p>
+              </div>
+              <CsvDropzone
+                maxFileSizeBytes={options.maxFileSizeBytes ?? DEFAULT_MAX_FILE_SIZE_BYTES}
+                isAnalyzing={isAnalyzing}
+                error={error}
+                onFileSelected={handleFileSelected}
+                onLoadSample={handleLoadSample}
+              />
+              {readOptions}
+            </div>
+            <SamplePreview />
           </div>
         )}
-
-        <div className={result ? "mt-12" : "mt-8"}>
-          <CsvDropzone
-            options={options}
-            isAnalyzing={isAnalyzing}
-            error={error}
-            onOptionsChange={handleOptionsChange}
-            onFileSelected={handleFileSelected}
-            onLoadSample={handleLoadSample}
-          />
-        </div>
       </main>
 
-      <footer className="border-line text-soft border-t py-6">Feito por Deivid Santana.</footer>
+      <footer className="border-line text-soft border-t">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-sm sm:px-6">Feito por Deivid Santana</p>
+      </footer>
     </div>
   );
 }

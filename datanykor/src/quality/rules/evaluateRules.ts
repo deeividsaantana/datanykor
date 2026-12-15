@@ -133,7 +133,9 @@ export function evaluateQualityRules(
         affectedCount: col.invalidTypeCount,
         description: `Na coluna "${col.name}", ${pluralize(col.invalidTypeCount, "valor não segue", "valores não seguem")} o formato dos demais.`,
         recommendation:
-          "Corrija essas linhas. Se forem números, confira também o separador decimal.",
+          ["number", "integer"].includes(col.inferredType)
+            ? "Corrija os valores e confira o separador decimal nas opções de leitura."
+            : "Corrija os valores nas linhas indicadas.",
       });
     }
 

@@ -142,7 +142,7 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
                         type="button"
                         aria-expanded={isExpanded}
                         onClick={() => setExpandedColumn(isExpanded ? null : col.name)}
-                        className="hover:text-brand inline-flex items-center gap-1 font-semibold"
+                        className="hover:text-brand inline-flex items-center gap-1 align-middle font-semibold"
                       >
                         <Chevron aria-hidden="true" className="text-soft h-4 w-4" />
                         {col.name}
