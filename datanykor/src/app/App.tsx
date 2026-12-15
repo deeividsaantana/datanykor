@@ -5,7 +5,6 @@ import { FindingsPanel } from "@/components/dashboard/FindingsPanel";
 import { QualityScoreCard } from "@/components/dashboard/QualityScoreCard";
 import { ResultHeader } from "@/components/dashboard/ResultHeader";
 import { ColumnProfileTable } from "@/components/tables/ColumnProfileTable";
-import { ChecksList } from "@/components/upload/ChecksList";
 import { CsvDropzone } from "@/components/upload/CsvDropzone";
 import { ReadOptions } from "@/components/upload/ReadOptions";
 import { SamplePreview } from "@/components/upload/SamplePreview";
@@ -110,6 +109,7 @@ export function App() {
         bytes: new Uint8Array(buffer),
       };
       loadedSourceRef.current = source;
+    window.scrollTo(0, 0);
       await executeAnalysis(source, options);
     } catch {
       setError("Não deu para abrir o arquivo. Tente escolher de novo.");
@@ -124,6 +124,7 @@ export function App() {
       bytes: encoded,
     };
     loadedSourceRef.current = source;
+    window.scrollTo(0, 0);
     await executeAnalysis(source, options);
   };
 
@@ -148,69 +149,59 @@ export function App() {
         Pular para o conteúdo
       </a>
 
-      <div className="on-deep bg-deep text-white">
-        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" width={30} height={30} />
-            <h1 className="text-xl font-semibold">DataNykor</h1>
+      <header className="border-line border-b">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-2">
+            <img src="/favicon.svg" alt="" width={24} height={24} />
+            <h1 className="text-lg font-semibold">DataNykor</h1>
           </div>
           <a href="https://github.com/deeividsaantana/datanykor" rel="noreferrer" className="link">
             Código no GitHub
           </a>
-        </header>
-
-        <div className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 lg:pt-12">
-          {result ? (
-            <ResultHeader result={result} onReset={handleReset} />
-          ) : (
-            <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-              <div>
-                <h2 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
-                  Encontre os erros do seu CSV antes de usar os dados
-                </h2>
-                <p className="text-deep-soft mt-5 max-w-[52ch] text-lg">
-                  A análise roda no seu navegador. O arquivo não é enviado para nenhum servidor.
-                </p>
-                <div className="mt-8">
-                  <CsvDropzone
-                    maxFileSizeBytes={options.maxFileSizeBytes ?? DEFAULT_MAX_FILE_SIZE_BYTES}
-                    isAnalyzing={isAnalyzing}
-                    error={error}
-                    onFileSelected={handleFileSelected}
-                    onLoadSample={handleLoadSample}
-                  />
-                </div>
-              </div>
-              <div className="lg:mt-2">
-                <SamplePreview />
-              </div>
-            </div>
-          )}
         </div>
-      </div>
+      </header>
 
       <main
         id="conteudo"
         aria-busy={isAnalyzing}
-        className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-16 sm:px-6"
+        className="mx-auto w-full max-w-5xl flex-1 px-4 pt-8 pb-16 sm:px-6"
       >
-        <ReadOptions options={options} onOptionsChange={handleOptionsChange} />
         {result ? (
-          <div className={`mt-10 space-y-16 transition-opacity ${isAnalyzing ? "opacity-50" : ""}`}>
-            <QualityScoreCard score={result.score} />
-            <FindingsPanel findings={result.findings} />
-            <ColumnProfileTable columns={result.columns} />
-            <QualityCharts result={result} />
+          <div className={`transition-opacity ${isAnalyzing ? "opacity-50" : ""}`}>
+            <ResultHeader result={result} onReset={handleReset} />
+            <div className="mt-6">
+              <ReadOptions options={options} onOptionsChange={handleOptionsChange} />
+            </div>
+            <div className="mt-12 space-y-14">
+              <QualityScoreCard score={result.score} />
+              <FindingsPanel findings={result.findings} />
+              <ColumnProfileTable columns={result.columns} />
+              <QualityCharts result={result} />
+            </div>
           </div>
         ) : (
-          <div className="mt-14">
-            <ChecksList />
-          </div>
+          <>
+            <h2 className="text-2xl font-semibold">Verificar um arquivo CSV</h2>
+            <p className="mt-1 mb-5 max-w-[65ch]">
+              Mostra colunas vazias, linhas repetidas e valores fora do padrão. O arquivo fica no seu
+              computador, nada é enviado.
+            </p>
+            <CsvDropzone
+              maxFileSizeBytes={options.maxFileSizeBytes ?? DEFAULT_MAX_FILE_SIZE_BYTES}
+              isAnalyzing={isAnalyzing}
+              error={error}
+              onFileSelected={handleFileSelected}
+            />
+            <div className="mt-4 mb-12">
+              <ReadOptions options={options} onOptionsChange={handleOptionsChange} />
+            </div>
+            <SamplePreview isAnalyzing={isAnalyzing} onLoadSample={handleLoadSample} />
+          </>
         )}
       </main>
 
       <footer className="border-line text-soft border-t">
-        <p className="mx-auto max-w-6xl px-4 py-5 sm:px-6">Feito por Deivid Santana</p>
+        <p className="mx-auto max-w-5xl px-4 py-4 sm:px-6">Feito por Deivid Santana</p>
       </footer>
     </div>
   );

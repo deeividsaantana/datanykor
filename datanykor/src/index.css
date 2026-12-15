@@ -10,8 +10,6 @@
   --color-wash: #f5f6f7;
   --color-brand: #1c6b45;
   --color-brand-dark: #14512f;
-  --color-deep: #143d2a;
-  --color-deep-soft: #c3d6cb;
   --color-bad: #b3261e;
   --color-warn: #7a4f00;
   --color-mark: #fdf1d6;
@@ -84,7 +82,7 @@
   .btn-main {
     border-radius: 4px;
     background: var(--color-brand);
-    padding: 0.75rem 1.5rem;
+    padding: 0.5rem 1rem;
     color: #fff;
     font-weight: 600;
   }
@@ -93,22 +91,19 @@
     background: var(--color-brand-dark);
   }
 
-  .on-deep .link,
-  .on-deep .link:hover {
-    color: #fff;
+  .sheet th,
+  .sheet td {
+    border: 1px solid var(--color-line);
+    padding: 0.375rem 0.625rem;
+    vertical-align: top;
   }
 
-  .on-deep .link:hover {
-    text-decoration-thickness: 2px;
+  .sheet tr > :first-child {
+    border-left: 0;
   }
 
-  .on-deep .text-ink .link,
-  .on-deep .text-ink .link:hover {
-    color: var(--color-brand);
-  }
-
-  .on-deep > * :focus-visible {
-    outline-color: #f2b84b;
+  .sheet thead th {
+    border-top: 0;
   }
 
   .skip-link {

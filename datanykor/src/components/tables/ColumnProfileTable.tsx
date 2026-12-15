@@ -1,24 +1,13 @@
 import { Fragment, useMemo, useState } from "react";
-import type { ColumnProfile, InferredColumnType } from "@/types/analysis";
+import type { ColumnProfile } from "@/types/analysis";
 import { formatNumber } from "@/utils";
+import { TYPE_LABELS } from "@/utils/labels";
 
 interface ColumnProfileTableProps {
   columns: ColumnProfile[];
 }
 
 type SortKey = "index" | "name" | "completeness" | "missingCount" | "uniqueCount";
-
-const TYPE_LABELS: Record<InferredColumnType, string> = {
-  empty: "vazia",
-  string: "texto",
-  number: "número",
-  integer: "inteiro",
-  boolean: "sim/não",
-  date: "data",
-  email: "e-mail",
-  phone: "telefone",
-  mixed: "misturado",
-};
 
 function ColumnDetails({ column }: { column: ColumnProfile }) {
   const stats = column.statistics;
@@ -89,7 +78,7 @@ export function ColumnProfileTable({ columns }: ColumnProfileTableProps) {
   return (
     <section aria-labelledby="columns-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h3 id="columns-title" className="text-2xl font-semibold tracking-tight">
+        <h3 id="columns-title" className="text-xl font-semibold">
           Colunas
         </h3>
         <div className="flex flex-wrap gap-2">

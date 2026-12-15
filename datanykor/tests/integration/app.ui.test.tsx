@@ -9,7 +9,7 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "DataNykor" })).toBeInTheDocument();
 
     const sampleButton = screen.getByRole("button", {
-      name: /use um exemplo/i,
+      name: /abrir este exemplo/i,
     });
     fireEvent.click(sampleButton);
 

@@ -6,6 +6,7 @@ import type {
 } from "@/types/analysis";
 import { pluralize } from "@/utils";
 
+export const WHOLE_FILE = "arquivo inteiro";
 const MAX_STORED_AFFECTED_ROWS = 50;
 
 export interface QualityRulesInput {
@@ -47,7 +48,7 @@ export function evaluateQualityRules(
     pushFinding({
       ruleId: "PARSE_STRUCTURE_WARNING",
       severity: "warning",
-      column: "(arquivo)",
+      column: WHOLE_FILE,
       affectedRows: capRows(affectedRows),
       affectedCount: input.parseWarnings.length,
       description: `${pluralize(input.parseWarnings.length, "irregularidade", "irregularidades")} na estrutura, como linhas com colunas a mais ou a menos e cabeçalhos vazios ou repetidos.`,
@@ -62,7 +63,7 @@ export function evaluateQualityRules(
     pushFinding({
       ruleId: "EXACT_DUPLICATE_ROWS",
       severity: dupRate >= 5 ? "error" : "warning",
-      column: "(dataset)",
+      column: WHOLE_FILE,
       affectedRows: capRows(input.duplicates.exactDuplicateRowNumbers),
       affectedCount: input.duplicates.exactDuplicateRowCount,
       description: `${pluralize(input.duplicates.exactDuplicateRowCount, "linha é cópia exata", "linhas são cópias exatas")} de outra (${dupRate.toFixed(1).replace(".", ",")}% do arquivo).`,

@@ -12,12 +12,6 @@ const DIMENSIONS = [
   { key: "consistency", label: "Consistência", hint: "mesma grafia, sem espaços sobrando" },
 ] as const;
 
-function describeScore(value: number): string {
-  if (value >= 85) return "O arquivo está em bom estado.";
-  if (value >= 65) return "Dá para usar, mas vale corrigir os problemas abaixo.";
-  return "Corrija os problemas abaixo antes de usar este arquivo.";
-}
-
 export function QualityScoreCard({ score }: QualityScoreCardProps) {
   return (
     <section
@@ -25,10 +19,10 @@ export function QualityScoreCard({ score }: QualityScoreCardProps) {
       className="grid gap-x-14 gap-y-4 md:grid-cols-[16rem_minmax(0,1fr)]"
     >
       <div>
-        <h3 id="score-title" className="text-2xl font-semibold tracking-tight">
+        <h3 id="score-title" className="text-xl font-semibold">
           De onde vem a nota
         </h3>
-        <p className="text-soft mt-2">{describeScore(score.overall)}</p>
+        <p className="text-soft mt-2">É a média dos quatro critérios, cada um com o seu peso.</p>
       </div>
 
       <table className="w-full self-start text-left">

@@ -24,3 +24,13 @@ export function formatNumber(value: number): string {
 export function pluralize(count: number, singular: string, plural: string): string {
   return `${formatNumber(count)} ${count === 1 ? singular : plural}`;
 }
+
+/**
+ * When the wrong separator is used, the whole header ends up in a single column.
+ * Returns the separator found inside that column name, if there is one.
+ */
+export function findLikelyDelimiter(columnNames: string[], used: string): string | null {
+  const [onlyColumn, ...others] = columnNames;
+  if (onlyColumn === undefined || others.length > 0) return null;
+  return [";", ",", "\t", "|"].find((d) => d !== used && onlyColumn.includes(d)) ?? null;
+}

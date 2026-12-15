@@ -19,7 +19,7 @@ export function QualityCharts({ result }: QualityChartsProps) {
 
   return (
     <section aria-labelledby="chart-title">
-      <h3 id="chart-title" className="text-2xl font-semibold tracking-tight">
+      <h3 id="chart-title" className="text-xl font-semibold">
         Quanto cada coluna está preenchida
       </h3>
       {result.columns.length > MAX_COLUMNS && (

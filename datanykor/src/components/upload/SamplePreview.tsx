@@ -1,81 +1,82 @@
-interface PreviewCell {
-  value: string;
-  problem?: string;
+import { SAMPLE_CSV, SAMPLE_FILE_NAME } from "@/app/sample";
+
+const [HEADERS = [], ...ROWS] = SAMPLE_CSV.split("\n").map((line) => line.split(","));
+
+/** Notes by line of the file and column name. */
+const NOTES: Record<string, string> = {
+  "3:cidade": "grafia diferente",
+  "4:email": "não é um e-mail",
+  "4:valor": "nulo escrito como texto",
+  "5:cidade": "espaço sobrando",
+  "6:id": "repete a linha 3",
+  "7:data_cadastro": "não é uma data",
+  "8:email": "célula vazia",
+};
+const REPEATED_LINE = 6;
+const EMPTY_COLUMN = "observacoes";
+
+interface SamplePreviewProps {
+  isAnalyzing: boolean;
+  onLoadSample: () => void;
 }
 
-const HEADERS = ["nome", "email", "cidade", "valor"];
-
-const LINE_NUMBERS = [2, 3, 4, 8];
-
-const ROWS: PreviewCell[][] = [
-  [
-    { value: "Ana Silva" },
-    { value: "ana@exemplo.com" },
-    { value: "Sao Paulo" },
-    { value: "1250.50" },
-  ],
-  [
-    { value: "Bruno Costa" },
-    { value: "bruno@exemplo.com" },
-    { value: "sao paulo", problem: "grafia diferente" },
-    { value: "890.00" },
-  ],
-  [
-    { value: "Carla Dias" },
-    { value: "email-invalido", problem: "não é um e-mail" },
-    { value: "Rio de Janeiro" },
-    { value: "N/A", problem: "sem valor" },
-  ],
-  [
-    { value: "Fabio Lima" },
-    { value: "", problem: "célula vazia" },
-    { value: "Porto Alegre" },
-    { value: "1500.00" },
-  ],
-];
-
-export function SamplePreview() {
+export function SamplePreview({ isAnalyzing, onLoadSample }: SamplePreviewProps) {
   return (
-    <figure className="min-w-0">
-      <div className="overflow-x-auto rounded-md border border-[#aebdb4] bg-white shadow-[0_18px_40px_-18px_rgb(13_45_30/0.45)]">
-        <table className="text-ink w-full text-left whitespace-nowrap">
-          <thead className="bg-wash text-soft">
+    <section aria-labelledby="sample-title">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 id="sample-title" className="text-lg font-semibold">
+          {SAMPLE_FILE_NAME}, com os erros marcados
+        </h3>
+        <button type="button" onClick={onLoadSample} disabled={isAnalyzing} className="link">
+          Abrir este exemplo
+        </button>
+      </div>
+
+      <div
+        role="region"
+        aria-labelledby="sample-title"
+        tabIndex={0}
+        className="mt-3 overflow-x-auto border border-[#c3c8cd]"
+      >
+        <table className="sheet w-full text-left whitespace-nowrap">
+          <thead className="bg-wash">
             <tr>
-              <th className="border-line border-r px-3 py-2.5">
-                <span className="sr-only">Linha</span>
-              </th>
+              <th className="w-10 text-right font-normal">1</th>
               {HEADERS.map((header) => (
-                <th key={header} className="px-3 py-2.5 font-medium">
+                <th key={header} className="font-semibold">
                   {header}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {ROWS.map((row, rowIndex) => (
-              <tr key={row[0]?.value} className="border-line border-t align-top">
-                <td className="border-line text-soft bg-wash border-r px-3 py-3 text-right tabular-nums">
-                  {LINE_NUMBERS[rowIndex]}
-                </td>
-                {row.map((cell, index) => (
-                  <td
-                    key={HEADERS[index]}
-                    className={`px-3 py-3 ${cell.problem ? "bg-mark" : ""}`}
-                  >
-                    {cell.value}
-                    {cell.problem && (
-                      <span className="text-warn block text-sm">{cell.problem}</span>
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
+            {ROWS.map((row, rowIndex) => {
+              const line = rowIndex + 2;
+              return (
+                <tr key={line} className={line === REPEATED_LINE ? "bg-mark" : ""}>
+                  <th className="bg-wash text-soft text-right font-normal tabular-nums">{line}</th>
+                  {HEADERS.map((header, columnIndex) => {
+                    if (header === EMPTY_COLUMN) {
+                      return rowIndex === 0 ? (
+                        <td key={header} rowSpan={ROWS.length} className="bg-mark text-warn">
+                          coluna vazia
+                        </td>
+                      ) : null;
+                    }
+                    const note = NOTES[`${line}:${header}`];
+                    return (
+                      <td key={header} className={note ? "bg-mark" : ""}>
+                        <span className="whitespace-pre">{row[columnIndex]}</span>
+                        {note && <span className="text-warn block text-sm">{note}</span>}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
-      <figcaption className="text-deep-soft mt-3 text-sm">
-        Parte do arquivo de exemplo e o que a análise encontra nele.
-      </figcaption>
-    </figure>
+    </section>
   );
 }

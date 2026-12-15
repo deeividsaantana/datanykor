@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { DataQualityFinding, FindingSeverity } from "@/types/analysis";
 import { pluralize } from "@/utils";
+import { SEVERITY_LABELS } from "@/utils/labels";
 
 interface FindingsPanelProps {
   findings: DataQualityFinding[];
@@ -19,9 +20,9 @@ const RULE_TITLES: Record<string, string> = {
 };
 
 const SEVERITY: Record<FindingSeverity, { label: string; className: string }> = {
-  error: { label: "Erro", className: "text-bad" },
-  warning: { label: "Alerta", className: "text-warn" },
-  info: { label: "Aviso", className: "text-soft" },
+  error: { label: SEVERITY_LABELS.error, className: "text-bad" },
+  warning: { label: SEVERITY_LABELS.warning, className: "text-warn" },
+  info: { label: SEVERITY_LABELS.info, className: "text-soft" },
 };
 
 const MAX_ROWS_SHOWN = 12;
@@ -44,7 +45,7 @@ export function FindingsPanel({ findings }: FindingsPanelProps) {
   return (
     <section aria-labelledby="findings-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h3 id="findings-title" className="text-2xl font-semibold tracking-tight">
+        <h3 id="findings-title" className="text-xl font-semibold">
           {findings.length === 0
             ? "Nenhum problema encontrado"
             : pluralize(findings.length, "problema encontrado", "problemas encontrados")}
