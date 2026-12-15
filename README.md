@@ -6,6 +6,12 @@ Verifica se um arquivo CSV tem colunas vazias, linhas repetidas ou valores fora 
 
 ![Resultado da análise do arquivo de exemplo](docs/tela.png)
 
+## Por que fiz
+
+Um CSV com erro quase nunca avisa: a planilha abre normalmente e o problema só aparece depois, quando a soma não bate ou o filtro esconde metade dos registros. Fiz o DataNykor para encontrar esses erros antes, e para praticar React e TypeScript em um problema concreto.
+
+Escolhi rodar tudo no navegador porque planilhas costumam ter nome, e-mail e telefone de outras pessoas. Assim ninguém precisa enviar esses dados para testar.
+
 ## O que ele verifica
 
 - colunas vazias e células sem valor
