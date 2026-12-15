@@ -18,7 +18,7 @@ No fim ele dá uma nota de 0 a 100 e mostra como chegou nela. O relatório pode 
 
 ## Como rodar
 
-Precisa do Node 22.12 ou mais novo.
+Precisa do Node 22.13 ou mais novo.
 
 ```bash
 cd datanykor
