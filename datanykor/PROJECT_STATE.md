@@ -4,7 +4,7 @@
 
 ## Fase Atual
 - **Status geral:** Release `v1.0.0` concluída e validada (`npm run verify`, `npm run test:e2e` e GitHub Actions CI 100% verdes).
-- **Publicação:** `datanykor/` na branch `main` de `deeividsaantana/python`, tag `v1.0.0`.
+- **Publicação:** `datanykor/` na branch `main` de `deeividsaantana/datanykor`, tag `v1.0.0`.
 
 ## Funcionalidades Concluídas
 - [x] **Sprint 0 — Fundação:** 10 Skills em `.agents/skills/`, CI/CD em `.github/workflows/datanykor-ci.yml`, templates de PR/Issues, `CODEOWNERS`, gate anti-rede (`scripts/check-no-network.mjs`), CSP de produção (`vercel.json`) e documentação completa.
@@ -14,7 +14,7 @@
 - [x] **Sprint 4 — Exportação, Testes, Otimização & Release `v1.0.0`:** Exportação local segura em JSON, Markdown e CSV sanitizado (`src/exports/`), `manualChunks` no Vite, `npm audit --omit=dev` zerado, CI ativo no GitHub Actions e tag `v1.0.0`.
 
 ## Funcionalidades Pendentes
-- [ ] **Deploy estático na Vercel (opcional):** importar `deeividsaantana/python` definindo Root Directory = `datanykor` (CSP já configurada em `datanykor/vercel.json`).
+- [x] **Deploy estático na Vercel:** https://python-puce-mu.vercel.app, com Root Directory = `datanykor` (CSP já configurada em `datanykor/vercel.json`).
 
 ## PRs em Andamento
 - Nenhum PR aberto.

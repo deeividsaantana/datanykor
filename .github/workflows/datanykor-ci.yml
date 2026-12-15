@@ -3,9 +3,6 @@ name: DataNykor CI
 on:
   pull_request:
     branches: [main]
-    paths:
-      - "datanykor/**"
-      - ".github/workflows/datanykor-ci.yml"
   push:
     branches: [main]
     paths:

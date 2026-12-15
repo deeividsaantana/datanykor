@@ -31,7 +31,6 @@ npm run verify   # typecheck, lint, privacidade, testes e build
 | :--- | :--- |
 | `datanykor/` | O app (código, testes, docs e configuração de deploy) |
 | `datanykor/docs/` | Arquitetura, decisões (ADRs), segurança e planejamento |
-| `archive/` | Protótipo anterior de landing page, mantido só como histórico |
 
 Detalhes completos do app estão em [`datanykor/README.md`](datanykor/README.md).
 
