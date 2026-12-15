@@ -4,6 +4,7 @@ import type {
   DataQualityFinding,
   DuplicateAnalysisResult,
 } from "@/types/analysis";
+import { pluralize } from "@/utils";
 
 const MAX_STORED_AFFECTED_ROWS = 50;
 
@@ -49,9 +50,9 @@ export function evaluateQualityRules(
       column: "(arquivo)",
       affectedRows: capRows(affectedRows),
       affectedCount: input.parseWarnings.length,
-      description: `Foram encontrados ${input.parseWarnings.length} avisos estruturais durante o parsing (ex.: linhas com colunas excedentes/faltantes ou cabeçalhos vazios/duplicados).`,
+      description: `${pluralize(input.parseWarnings.length, "irregularidade", "irregularidades")} na estrutura, como linhas com colunas a mais ou a menos e cabeçalhos vazios ou repetidos.`,
       recommendation:
-        "Verifique o delimitador selecionado, aspas não fechadas e a consistência de colunas no arquivo de origem.",
+        "Confira o separador escolhido e se há aspas abertas sem fechar.",
     });
   }
 
@@ -64,9 +65,9 @@ export function evaluateQualityRules(
       column: "(dataset)",
       affectedRows: capRows(input.duplicates.exactDuplicateRowNumbers),
       affectedCount: input.duplicates.exactDuplicateRowCount,
-      description: `${input.duplicates.exactDuplicateRowCount} linha(s) duplicada(s) exata(s) em ${input.duplicates.exactDuplicateRowGroups} grupo(s) (${dupRate.toFixed(1)}% do dataset).`,
+      description: `${pluralize(input.duplicates.exactDuplicateRowCount, "linha é cópia exata", "linhas são cópias exatas")} de outra (${dupRate.toFixed(1).replace(".", ",")}% do arquivo).`,
       recommendation:
-        "Revise a chave primária esperada e avalie a deduplicação antes de carregar os dados em relatórios ou sistemas.",
+        "Remova as cópias antes de somar ou contar registros.",
     });
   }
 
@@ -86,9 +87,9 @@ export function evaluateQualityRules(
         column: col.name,
         affectedRows: capRows(missingRows),
         affectedCount: col.missingCount,
-        description: `A coluna "${col.name}" está 100% vazia (${col.emptyCount} células vazias, ${col.nullLiteralCount} literais nulos).`,
+        description: `A coluna "${col.name}" não tem nenhum valor.`,
         recommendation:
-          "Confirme se a coluna é obsoleta ou se houve falha na extração antes de mantê-la no pipeline.",
+          "Veja se a exportação falhou ou se a coluna pode ser removida.",
       });
       continue;
     }
@@ -102,9 +103,9 @@ export function evaluateQualityRules(
         column: col.name,
         affectedRows: capRows(missingRows),
         affectedCount: col.missingCount,
-        description: `A coluna "${col.name}" possui ${col.missingCount} valores ausentes (${missingRate.toFixed(1)}%): ${col.emptyCount} vazio(s) e ${col.nullLiteralCount} literal(is) nulo(s).`,
+        description: `Na coluna "${col.name}", ${pluralize(col.missingCount, "célula está", "células estão")} sem valor (${missingRate.toFixed(1).replace(".", ",")}%).`,
         recommendation:
-          "Defina se a coluna é obrigatória e padronize o tratamento de campos ausentes na origem.",
+          "Se a coluna for obrigatória, complete os dados na origem.",
       });
     }
 
@@ -116,9 +117,9 @@ export function evaluateQualityRules(
         column: col.name,
         affectedRows: capRows(nullLiteralRows),
         affectedCount: col.nullLiteralCount,
-        description: `A coluna "${col.name}" contém ${col.nullLiteralCount} literal(is) nulo(s) em texto (como NULL, N/A ou NaN).`,
+        description: `Na coluna "${col.name}", ${pluralize(col.nullLiteralCount, "célula usa", "células usam")} um texto como NULL, N/A ou NaN no lugar do valor.`,
         recommendation:
-          "Padronize a representação de valores ausentes para evitar ambiguidade entre texto literal e campo vazio.",
+          "Deixe a célula vazia para não confundir com texto de verdade.",
       });
     }
 
@@ -130,9 +131,9 @@ export function evaluateQualityRules(
         column: col.name,
         affectedRows: capRows(invalidTypeRows),
         affectedCount: col.invalidTypeCount,
-        description: `A coluna "${col.name}" foi inferida como "${col.inferredType}", mas apresenta ${col.invalidTypeCount} valor(es) incompatível(is).`,
+        description: `Na coluna "${col.name}", ${pluralize(col.invalidTypeCount, "valor não segue", "valores não seguem")} o formato dos demais.`,
         recommendation:
-          "Inspecione as linhas afetadas para corrigir formatação, separador decimal ou valores fora do domínio esperado.",
+          "Corrija essas linhas. Se forem números, confira também o separador decimal.",
       });
     }
 
@@ -144,9 +145,9 @@ export function evaluateQualityRules(
         column: col.name,
         affectedRows: [],
         affectedCount: col.nonMissingCount,
-        description: `A coluna "${col.name}" mistura múltiplos tipos de dados sem predominância clara.`,
+        description: `A coluna "${col.name}" mistura tipos diferentes, como números e texto.`,
         recommendation:
-          "Avalie se a coluna está misturando conceitos distintos ou formatos heterogêneos que precisam ser normalizados.",
+          "Separe em mais de uma coluna ou escolha um formato só.",
       });
     }
 
@@ -158,9 +159,9 @@ export function evaluateQualityRules(
         column: col.name,
         affectedRows: capRows(casingRows),
         affectedCount: casingRows.length,
-        description: `A coluna "${col.name}" possui variações de maiúsculas/minúsculas para o mesmo texto em ${casingRows.length} ocorrência(s).`,
+        description: `Na coluna "${col.name}", o mesmo texto aparece com maiúsculas e minúsculas diferentes em ${pluralize(casingRows.length, "linha", "linhas")}.`,
         recommendation:
-          "Padronize a capitalização (ex.: Title Case ou uppercase) para evitar fragmentação em agrupamentos e filtros.",
+          "Escolha uma grafia só, senão filtros e agrupamentos contam como valores diferentes.",
       });
     }
 
@@ -172,9 +173,9 @@ export function evaluateQualityRules(
         column: col.name,
         affectedRows: capRows(whitespaceRows),
         affectedCount: whitespaceRows.length,
-        description: `A coluna "${col.name}" contém espaços em branco sobrando no início ou fim em ${whitespaceRows.length} célula(s).`,
+        description: `Na coluna "${col.name}", ${pluralize(whitespaceRows.length, "célula tem", "células têm")} espaço no começo ou no fim.`,
         recommendation:
-          "Aplique trim na etapa de ingestão para evitar falhas de comparação e chaves duplicadas aparentes.",
+          "Remova esses espaços para as buscas e comparações funcionarem.",
       });
     }
   }

@@ -29,7 +29,7 @@ describe("Safe Exports & CSV Formula Injection Protection", () => {
     expect(json.fileName).toBe("danger.csv");
 
     const md = buildMarkdownReport(result);
-    expect(md).toContain("Pontuação de Qualidade");
+    expect(md).toContain("Nota de qualidade");
     expect(sanitizeDownloadBaseName("meu arquivo (final).csv")).toBe(
       "meu_arquivo_final_"
     );

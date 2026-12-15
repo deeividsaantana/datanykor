@@ -30,15 +30,15 @@ export function buildJsonReport(result: DatasetAnalysisResult): string {
 
 export function buildMarkdownReport(result: DatasetAnalysisResult): string {
   const lines: string[] = [
-    `# Relatório de Qualidade de Dados — ${result.fileName}`,
+    `# Relatório de qualidade: ${result.fileName}`,
     "",
     `- **Analisado em:** ${result.analyzedAtIso}`,
     `- **Linhas:** ${result.rowCount} | **Colunas:** ${result.columnCount}`,
     `- **Delimitador:** \`${result.delimiter === "\t" ? "\\t" : result.delimiter}\` | **Encoding:** ${result.encoding} | **Decimal:** \`${result.decimalSeparator}\``,
-    `- **Colunas 100% vazias:** ${result.emptyColumnCount}`,
-    `- **Linhas duplicadas exatas:** ${result.duplicateRowCount} (${result.duplicateRowPercentage}%)`,
+    `- **Colunas vazias:** ${result.emptyColumnCount}`,
+    `- **Linhas repetidas:** ${result.duplicateRowCount} (${result.duplicateRowPercentage}%)`,
     "",
-    `## Pontuação de Qualidade: ${result.score.overall}/100`,
+    `## Nota de qualidade: ${result.score.overall}/100`,
     "",
     "| Dimensão | Nota | Peso |",
     "| :--- | :---: | :---: |",
@@ -47,7 +47,7 @@ export function buildMarkdownReport(result: DatasetAnalysisResult): string {
     `| Validade | ${result.score.validity} | ${Math.round(result.score.weights.validity * 100)}% |`,
     `| Consistência | ${result.score.consistency} | ${Math.round(result.score.weights.consistency * 100)}% |`,
     "",
-    "## Perfil por Coluna",
+    "## Colunas",
     "",
     "| Coluna | Tipo | Completude | Ausentes | Únicos | Inválidos |",
     "| :--- | :--- | :---: | :---: | :---: | :---: |",
@@ -59,14 +59,14 @@ export function buildMarkdownReport(result: DatasetAnalysisResult): string {
     );
   }
 
-  lines.push("", "## Diagnósticos (Findings)", "");
+  lines.push("", "## Problemas encontrados", "");
 
   if (result.findings.length === 0) {
-    lines.push("Nenhum problema relevante de qualidade detectado.");
+    lines.push("Nenhum problema encontrado.");
   } else {
     for (const f of result.findings) {
       lines.push(
-        `- **[${f.severity.toUpperCase()}] \`${f.ruleId}\` (${f.column})**: ${f.description} — *Recomendação:* ${f.recommendation}`
+        `- **[${f.severity.toUpperCase()}] \`${f.ruleId}\` (${f.column})**: ${f.description} ${f.recommendation}`
       );
     }
   }

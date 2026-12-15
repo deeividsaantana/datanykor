@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { sanitizeCsvFormulaCell } from "@/exports";
 import { clampPercentage } from "@/utils";
 
-describe("Sprint 0 foundation checks", () => {
+describe("utils", () => {
   it("neutralizes dangerous CSV formula prefixes on export", () => {
     expect(sanitizeCsvFormulaCell("=SUM(A1:A2)")).toBe("'=SUM(A1:A2)");
     expect(sanitizeCsvFormulaCell("+1+1")).toBe("'+1+1");

@@ -6,7 +6,7 @@ import {
   parseNumericValue,
 } from "@/core";
 
-describe("Core Analyzers (Types, Stats, Duplicates)", () => {
+describe("core analyzers", () => {
   it("parses numbers with dot and comma decimal separators", () => {
     expect(parseNumericValue("1,234.56", ".")).toBe(1234.56);
     expect(parseNumericValue("1.234,56", ",")).toBe(1234.56);
@@ -27,7 +27,7 @@ describe("Core Analyzers (Types, Stats, Duplicates)", () => {
     expect(result.invalidRowIndices).toEqual([5]);
   });
 
-  it("computes min, max, mean, median, and stdDev deterministically", () => {
+  it("computes min, max, mean, median, and stdDev", () => {
     const stats = computeColumnStatistics([10, 20, 30, 40]);
     expect(stats).toEqual({
       min: 10,

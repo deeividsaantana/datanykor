@@ -1,39 +1,46 @@
 # DataNykor
 
-Analisador de qualidade de dados CSV que roda 100% no navegador. Você arrasta um arquivo e recebe diagnóstico de colunas vazias, duplicidades, tipos inconsistentes e estatísticas descritivas, com uma pontuação de qualidade decomposta por dimensão. Nenhum byte do arquivo sai da sua máquina.
+Verifica se um arquivo CSV tem colunas vazias, linhas repetidas ou valores fora do padrão. Tudo roda no navegador: o arquivo não é enviado para nenhum servidor.
 
-**Demo:** https://python-puce-mu.vercel.app
+**Testar:** https://python-puce-mu.vercel.app (tem um arquivo de exemplo na página)
 
-## Destaques
+![Resultado da análise do arquivo de exemplo](docs/tela.png)
 
-- Processamento em Web Worker, sem travar a interface.
-- Pontuação transparente de 0 a 100: Completude (35%), Validade (30%), Unicidade (20%) e Consistência (15%).
-- Exportação em JSON, Markdown e CSV, com proteção contra CSV Formula Injection.
-- Privacidade verificada: CSP `connect-src 'none'`, checagem de rede no CI e testes E2E.
-- TypeScript estrito, lint, testes unitários (Vitest) e E2E (Playwright).
+## O que ele verifica
 
-## Stack
+- colunas vazias e células sem valor
+- textos como `NULL` e `N/A` usados no lugar do valor
+- linhas repetidas
+- valores que não seguem o tipo da coluna (número, data, e-mail, telefone)
+- maiúsculas e minúsculas misturadas e espaços sobrando
 
-React 19, TypeScript, Vite, Tailwind CSS 4, Recharts, PapaParse e Zod.
+No fim ele dá uma nota de 0 a 100 e mostra como chegou nela. O relatório pode ser baixado em Markdown, CSV ou JSON.
 
-## Rodando localmente
+## Como rodar
+
+Precisa do Node 22.12 ou mais novo.
 
 ```bash
 cd datanykor
 npm ci
-npm run dev      # servidor de desenvolvimento
-npm run verify   # typecheck, lint, privacidade, testes e build
+npm run dev
 ```
 
-## Estrutura
+Antes de abrir um PR:
 
-| Pasta | Conteúdo |
-| :--- | :--- |
-| `datanykor/` | O app (código, testes, docs e configuração de deploy) |
-| `datanykor/docs/` | Arquitetura, decisões (ADRs), segurança e planejamento |
+```bash
+npm run verify     # tipos, lint, testes e build
+npm run test:e2e   # precisa de: npx playwright install chromium
+```
 
-Detalhes completos do app estão em [`datanykor/README.md`](datanykor/README.md).
+## Feito com
 
-## Deploy
+React, TypeScript, Vite, Tailwind CSS, PapaParse, Zod e Recharts. Testes com Vitest e Playwright.
 
-App estático. Na Vercel, importar o repositório com **Root Directory** `datanykor`.
+As decisões do projeto estão em [docs/como-funciona.md](docs/como-funciona.md).
+
+## Limitações
+
+- Arquivos de até 25 MB.
+- O tipo da coluna é deduzido pelos valores, então colunas muito misturadas podem ser classificadas errado.
+- Ele aponta os problemas, mas não corrige o arquivo.

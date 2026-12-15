@@ -5,8 +5,8 @@ export function clampPercentage(value: number): number {
 
 export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  if (bytes < 1024 * 1024) return `${formatNumber(bytes / 1024)} KB`;
+  return `${formatNumber(bytes / (1024 * 1024))} MB`;
 }
 
 export function formatDelimiterLabel(delimiter: string): string {
@@ -15,4 +15,12 @@ export function formatDelimiterLabel(delimiter: string): string {
   if (delimiter === "\t") return "Tabulação (\\t)";
   if (delimiter === "|") return "Pipe (|)";
   return delimiter;
+}
+
+export function formatNumber(value: number): string {
+  return value.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+}
+
+export function pluralize(count: number, singular: string, plural: string): string {
+  return `${formatNumber(count)} ${count === 1 ? singular : plural}`;
 }
