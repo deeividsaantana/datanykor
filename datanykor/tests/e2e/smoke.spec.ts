@@ -1,7 +1,7 @@
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 
-test("uploads CSV fixture, renders quality diagnostics and filters with zero external network requests", async ({
+test("analyzes an uploaded CSV without external requests", async ({
   page,
 }) => {
   const externalRequests: string[] = [];
@@ -25,16 +25,16 @@ test("uploads CSV fixture, renders quality diagnostics and filters with zero ext
     path.resolve(process.cwd(), "tests/fixtures/anomalies-known.csv")
   );
 
-  await expect(page.getByText("Quality Score Transparente")).toBeVisible();
+  await expect(page.getByText("Nota de qualidade")).toBeVisible();
   await expect(page.getByText("anomalies-known.csv")).toBeVisible();
-  await expect(page.getByText("EMPTY_COLUMN")).toBeVisible();
-  await expect(page.getByText("EXACT_DUPLICATE_ROWS")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Coluna vazia" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Linhas repetidas" })).toBeVisible();
 
   await page.getByLabel("Filtrar por severidade").selectOption("error");
-  await expect(page.getByText("EMPTY_COLUMN")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Coluna vazia" })).toBeVisible();
 
-  await page.getByRole("button", { name: /limpar memória/i }).click();
-  await expect(page.getByText("Quality Score Transparente")).toBeHidden();
+  await page.getByRole("button", { name: /analisar outro arquivo/i }).click();
+  await expect(page.getByText("Nota de qualidade")).toBeHidden();
 
   expect(externalRequests).toEqual([]);
 });

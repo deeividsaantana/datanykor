@@ -1,97 +1,138 @@
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/source-sans-3";
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
-}
+  --font-sans: "Source Sans 3 Variable", "Segoe UI", sans-serif;
 
-:root {
-  --dn-bg: #0a0b0d;
-  --dn-surface: #111317;
-  --dn-surface-2: #16191f;
-  --dn-border: #22262e;
-  --dn-border-strong: #323844;
-  --dn-ink: #f4f5f7;
-  --dn-ink-secondary: #9ba3b0;
-  --dn-ink-muted: #68707e;
-  --dn-accent: #10b981;
+  --color-ink: #1d2125;
+  --color-soft: #555c64;
+  --color-line: #d8dbdf;
+  --color-wash: #f5f6f7;
+  --color-brand: #1c6b45;
+  --color-brand-dark: #14512f;
+  --color-bad: #b3261e;
+  --color-warn: #7a4f00;
+  --color-mark: #fdf1d6;
 }
 
 @layer base {
   html {
-    background-color: var(--dn-bg);
-    color: var(--dn-ink);
-    color-scheme: dark;
+    color: var(--color-ink);
+    background: #fff;
   }
 
-  body {
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
   }
 }
 
-.dn-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-@keyframes dn-enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+@layer components {
+  .field {
+    border: 1px solid #aeb4bb;
+    border-radius: 4px;
+    background: #fff;
+    padding: 0.375rem 0.5rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .btn {
+    border: 1px solid #aeb4bb;
+    border-radius: 4px;
+    background: #fff;
+    padding: 0.375rem 0.75rem;
   }
-}
 
-.dn-enter {
-  animation: dn-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+  .btn:hover:not(:disabled) {
+    background: var(--color-wash);
+  }
 
-.dn-enter-delay-1 {
-  animation: dn-enter 460ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
-}
+  .btn,
+  .btn-main,
+  .link {
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      transform 100ms ease-out;
+  }
 
-.dn-btn {
-  transition:
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease;
-}
+  .btn:active:not(:disabled),
+  .btn-main:active:not(:disabled) {
+    transform: translateY(1px);
+  }
 
-.dn-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
+  .btn-main {
+    border-radius: 4px;
+    background: var(--color-brand);
+    padding: 0.5rem 1rem;
+    color: #fff;
+    font-weight: 600;
+  }
 
-.dn-btn:active:not(:disabled) {
-  transform: translateY(0.5px) scale(0.99);
-}
+  .btn-main:hover:not(:disabled) {
+    background: var(--color-brand-dark);
+  }
 
-.dn-card-lift {
-  transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 160ms ease,
-    background-color 160ms ease;
-}
+  .sheet th,
+  .sheet td {
+    border: 1px solid var(--color-line);
+    padding: 0.375rem 0.625rem;
+    vertical-align: top;
+  }
 
-.dn-card-lift:hover {
-  transform: translateY(-2px);
+  .sheet tr > :first-child {
+    border-left: 0;
+  }
+
+  .sheet thead th {
+    border-top: 0;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    border-radius: 4px;
+    background: #fff;
+    padding: 0.5rem 1rem;
+    color: var(--color-ink);
+  }
+
+  .skip-link:focus {
+    top: 0.5rem;
+  }
+
+  .link {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .link:hover:not(:disabled) {
+    color: var(--color-brand-dark);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dn-enter,
-  .dn-enter-delay-1 {
-    animation: none;
-  }
-  .dn-btn:hover:not(:disabled),
-  .dn-btn:active:not(:disabled),
-  .dn-card-lift:hover {
-    transform: none;
+  * {
+    transition: none !important;
   }
 }

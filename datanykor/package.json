@@ -2,7 +2,7 @@
   "name": "datanykor",
   "version": "1.0.0",
   "private": true,
-  "description": "Local-first CSV data quality analyzer with zero server upload.",
+  "description": "Verificador de qualidade de CSV que roda no navegador",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,9 +17,7 @@
     "verify": "npm run typecheck && npm run lint && npm run check:privacy && npm run test && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "lucide-react": "^0.511.0",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
     "papaparse": "^5.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -45,6 +43,6 @@
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.32.1",
-    "vitest": "^3.1.4"
+    "vitest": "^5.1.2"
   }
 }

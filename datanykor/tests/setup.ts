@@ -7,3 +7,6 @@ if (typeof globalThis.ResizeObserver === "undefined") {
     disconnect() {}
   };
 }
+
+// jsdom does not implement scrollTo
+window.scrollTo = () => undefined;

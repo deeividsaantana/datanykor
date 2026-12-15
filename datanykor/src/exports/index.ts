@@ -1,4 +1,7 @@
+import { WHOLE_FILE } from "@/quality/rules/evaluateRules";
 import type { DatasetAnalysisResult } from "@/types/analysis";
+import { formatDelimiterLabel, formatNumber } from "@/utils";
+import { SEVERITY_LABELS, TYPE_LABELS } from "@/utils/labels";
 
 const FORMULA_PREFIX_PATTERN = /^[=+\-@\t\r]/;
 
@@ -30,43 +33,44 @@ export function buildJsonReport(result: DatasetAnalysisResult): string {
 
 export function buildMarkdownReport(result: DatasetAnalysisResult): string {
   const lines: string[] = [
-    `# Relatório de Qualidade de Dados — ${result.fileName}`,
+    `# Relatório de qualidade: ${result.fileName}`,
     "",
-    `- **Analisado em:** ${result.analyzedAtIso}`,
-    `- **Linhas:** ${result.rowCount} | **Colunas:** ${result.columnCount}`,
-    `- **Delimitador:** \`${result.delimiter === "\t" ? "\\t" : result.delimiter}\` | **Encoding:** ${result.encoding} | **Decimal:** \`${result.decimalSeparator}\``,
-    `- **Colunas 100% vazias:** ${result.emptyColumnCount}`,
-    `- **Linhas duplicadas exatas:** ${result.duplicateRowCount} (${result.duplicateRowPercentage}%)`,
+    `- **Analisado em:** ${new Date(result.analyzedAtIso).toLocaleString("pt-BR")}`,
+    `- **Tamanho:** ${formatNumber(result.rowCount)} linhas, ${formatNumber(result.columnCount)} colunas`,
+    `- **Leitura:** separador ${formatDelimiterLabel(result.delimiter).toLowerCase()}, codificação ${result.encoding}, decimal com \`${result.decimalSeparator}\``,
+    `- **Colunas vazias:** ${result.emptyColumnCount}`,
+    `- **Linhas repetidas:** ${result.duplicateRowCount} (${formatNumber(result.duplicateRowPercentage)}%)`,
     "",
-    `## Pontuação de Qualidade: ${result.score.overall}/100`,
+    `## Nota de qualidade: ${formatNumber(result.score.overall)} de 100`,
     "",
-    "| Dimensão | Nota | Peso |",
+    "| Critério | Nota | Peso |",
     "| :--- | :---: | :---: |",
-    `| Completude | ${result.score.completeness} | ${Math.round(result.score.weights.completeness * 100)}% |`,
-    `| Unicidade | ${result.score.uniqueness} | ${Math.round(result.score.weights.uniqueness * 100)}% |`,
-    `| Validade | ${result.score.validity} | ${Math.round(result.score.weights.validity * 100)}% |`,
-    `| Consistência | ${result.score.consistency} | ${Math.round(result.score.weights.consistency * 100)}% |`,
+    `| Completude | ${formatNumber(result.score.completeness)} | ${Math.round(result.score.weights.completeness * 100)}% |`,
+    `| Unicidade | ${formatNumber(result.score.uniqueness)} | ${Math.round(result.score.weights.uniqueness * 100)}% |`,
+    `| Validade | ${formatNumber(result.score.validity)} | ${Math.round(result.score.weights.validity * 100)}% |`,
+    `| Consistência | ${formatNumber(result.score.consistency)} | ${Math.round(result.score.weights.consistency * 100)}% |`,
     "",
-    "## Perfil por Coluna",
+    "## Colunas",
     "",
-    "| Coluna | Tipo | Completude | Ausentes | Únicos | Inválidos |",
+    "| Coluna | Tipo | Preenchida | Ausentes | Únicos | Inválidos |",
     "| :--- | :--- | :---: | :---: | :---: | :---: |",
   ];
 
   for (const col of result.columns) {
     lines.push(
-      `| ${col.name.replace(/\|/g, "\\|")} | ${col.inferredType} | ${col.completeness}% | ${col.missingCount} | ${col.uniqueCount} | ${col.invalidTypeCount} |`
+      `| ${col.name.replace(/\|/g, "\\|")} | ${TYPE_LABELS[col.inferredType]} | ${formatNumber(col.completeness)}% | ${col.missingCount} | ${col.uniqueCount} | ${col.invalidTypeCount} |`
     );
   }
 
-  lines.push("", "## Diagnósticos (Findings)", "");
+  lines.push("", "## Problemas encontrados", "");
 
   if (result.findings.length === 0) {
-    lines.push("Nenhum problema relevante de qualidade detectado.");
+    lines.push("Nenhum problema encontrado.");
   } else {
     for (const f of result.findings) {
+      const place = f.column === WHOLE_FILE ? WHOLE_FILE : `coluna ${f.column}`;
       lines.push(
-        `- **[${f.severity.toUpperCase()}] \`${f.ruleId}\` (${f.column})**: ${f.description} — *Recomendação:* ${f.recommendation}`
+        `- **${SEVERITY_LABELS[f.severity]}, ${place}:** ${f.description} ${f.recommendation}`
       );
     }
   }
